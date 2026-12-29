@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Quest — Level up your chess</title>
+<meta name="description" content="A free chess learning path: from your first move to your first tournament. 100% free resources.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♞</text></svg>">
+<style>
+:root{
+  --bg:#0b0d17; --card:#141829; --card2:#1b2038; --line:#262c4a;
+  --text:#eef0ff; --mute:#9aa3c7;
+  --neon:#39ff9c; --pink:#ff3d8b; --cyan:#35d4ff; --gold:#ffc83d; --purple:#9b6bff;
+  --sq1:#e8ebff; --sq2:#6f5bd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55;
+  background-image:radial-gradient(circle at 15% 0%,#2a1b5a55,transparent 40%),radial-gradient(circle at 90% 20%,#0b4a6a55,transparent 40%);}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#0b0d17dd;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:58px;overflow-x:auto;white-space:nowrap}
+nav b{font-size:1.15rem;letter-spacing:.5px}
+nav b span{color:var(--neon)}
+nav a{color:var(--mute);font-weight:600;font-size:.92rem}
+nav a:hover{color:var(--text);text-decoration:none}
+.xpmini{margin-left:auto;background:var(--card2);border:1px solid var(--line);padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem;color:var(--gold)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:60px 0 40px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;font-weight:900}
+.grad{background:linear-gradient(90deg,var(--neon),var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:1.15rem;margin:18px 0 26px;max-width:520px}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:800;border:0;cursor:pointer;font-size:1rem;transition:.15s}
+.btn.main{background:var(--neon);color:#04170d;box-shadow:0 0 24px #39ff9c55}
+.btn.main:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 0 34px #39ff9c88}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text);margin-left:8px}
+.btn.ghost:hover{border-color:var(--cyan);text-decoration:none}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.badge{font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.badge i{color:var(--neon);font-style:normal}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:14px;overflow:hidden;border:3px solid var(--line);box-shadow:0 0 50px #6f5bd655}
+.sq{display:flex;align-items:center;justify-content:center;font-size:clamp(1.4rem,4.5vw,2.8rem);position:relative;user-select:none;line-height:1}
+.sq.l{background:var(--sq1)} .sq.d{background:var(--sq2)}
+.sq .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000,0 1px 4px #000a}
+.sq .b{color:#14102b;text-shadow:0 0 2px #fff6}
+.sq.dot::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#39ff9ccc;box-shadow:0 0 10px #39ff9c}
+.sq.cap::after{width:84%;height:84%;background:transparent;border:4px solid var(--pink);box-shadow:none}
+.sq.here{box-shadow:inset 0 0 0 4px var(--gold)}
+
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;margin-bottom:6px}
+.sub{color:var(--mute);margin-bottom:28px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.15s;display:flex;flex-direction:column;gap:6px}
+.card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.card h4{font-size:1.05rem}
+.card p{color:var(--mute);font-size:.92rem;flex:1}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:2px 9px;border-radius:99px;width:fit-content}
+.t-play{background:#39ff9c22;color:var(--neon)} .t-learn{background:#35d4ff22;color:var(--cyan)}
+.t-video{background:#ff3d8b22;color:var(--pink)} .t-book{background:#ffc83d22;color:var(--gold)}
+.t-puzzle{background:#9b6bff22;color:var(--purple)}
+.go{font-weight:800;font-size:.9rem;margin-top:6px}
+
+/* pieces */
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.pbtn{background:var(--card2);border:2px solid var(--line);color:var(--text);border-radius:12px;padding:8px 14px;font-size:1.05rem;font-weight:700;cursor:pointer}
+.pbtn .g{font-size:1.5rem;vertical-align:middle;margin-right:4px}
+.pbtn.on{border-color:var(--neon);box-shadow:0 0 16px #39ff9c44}
+.pinfo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pinfo h3{font-size:1.4rem}
+.pinfo .val{color:var(--gold);font-weight:800}
+.pinfo ul{margin:10px 0 0 18px;color:var(--mute)}
+.pinfo li{margin:4px 0}
+
+/* path */
+.level{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:20px;position:relative;overflow:hidden}
+.level::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.lvhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.lvnum{font-size:.75rem;font-weight:900;letter-spacing:1px;color:var(--c);text-transform:uppercase}
+.level h3{font-size:1.5rem}
+.rating{margin-left:auto;font-weight:800;color:var(--mute);font-size:.85rem;background:var(--card2);padding:4px 12px;border-radius:99px}
+.level>p{color:var(--mute);margin-bottom:12px}
+.bar{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;margin:10px 0 14px}
+.bar div{height:100%;width:0;background:var(--c);transition:width .4s;box-shadow:0 0 12px var(--c)}
+.quest{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:12px;background:var(--card2);margin-bottom:8px;border:1px solid transparent}
+.quest input{appearance:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--mute);flex:none;cursor:pointer;margin-top:2px;display:grid;place-content:center;transition:.15s}
+.quest input:checked{background:var(--c);border-color:var(--c)}
+.quest input:checked::after{content:"✓";color:#04170d;font-weight:900;font-size:.9rem}
+.quest.done{opacity:.55}
+.quest.done .qt{text-decoration:line-through}
+.qt{font-weight:700}
+.qt small{display:block;font-weight:400;color:var(--mute)}
+.xp{margin-left:auto;font-size:.78rem;font-weight:800;color:var(--gold);white-space:nowrap}
+
+/* player card */
+.player{background:linear-gradient(135deg,#1b2038,#1a1340);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+.rank{font-size:3.4rem}
+.player h3{font-size:1.5rem}
+.player .xpbar{flex:1;min-width:220px}
+.reset{background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;font-size:.8rem;margin-top:6px}
+
+/* tips */
+.tips{counter-reset:t;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 58px;position:relative}
+.tip::before{counter-increment:t;content:counter(t);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:10px;background:var(--pink);color:#fff;font-weight:900;display:grid;place-content:center}
+.tip b{display:block}
+.tip span{color:var(--mute);font-size:.92rem}
+
+.parent{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:18px;color:var(--mute);font-size:.92rem}
+.parent b{color:var(--text)}
+footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:.88rem}
+
+@media(max-width:800px){.hero,.pieces{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>♞ CHESS<span>QUEST</span></b>
+  <a href="#path">Quest Path</a><a href="#pieces">Pieces</a><a href="#play">Play</a><a href="#videos">Videos</a><a href="#books">Books</a><a href="#tips">Tips</a>
+  <div class="xpmini" id="navxp">0 XP</div>
+</div></nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Think <span class="grad">ten moves</span> ahead.</h1>
+      <p>Your free path from "how does the knight move?" to beating your friends (and maybe your dad). Complete quests, earn XP, climb the ranks.</p>
+      <a class="btn main" href="#path">Start Quest ▶</a><a class="btn ghost" href="#play">Play now</a>
+      <div class="badges"><span class="badge"><i>●</i> 100% free</span><span class="badge"><i>●</i> No paywalls</span><span class="badge"><i>●</i> Beginner → Club player</span></div>
+    </div>
+    <div class="board" id="heroBoard" aria-label="Chess board"></div>
+  </header>
+
+  <section id="path">
+    <h2>🎮 The Quest Path</h2>
+    <p class="sub">Five levels. Tick off quests as you finish them — your progress is saved in this browser.</p>
+
+    <div class="player">
+      <div class="rank" id="rankIcon">♟</div>
+      <div><h3 id="rankName">Pawn</h3><div style="color:var(--mute)" id="rankSub">0 XP</div></div>
+      <div class="xpbar"><div class="bar" style="--c:var(--gold)"><div id="xpFill"></div></div><div style="color:var(--mute);font-size:.85rem" id="xpNext"></div></div>
+      <button class="reset" id="resetBtn">reset progress</button>
+    </div>
+
+    <div id="levels"></div>
+  </section>
+
+  <section id="pieces">
+    <h2>♞ Meet the pieces</h2>
+    <p class="sub">Tap a piece to see where it can go. Green dots = moves, pink ring = captures.</p>
+    <div class="pieces">
+      <div class="board" id="pBoard"></div>
+      <div>
+        <div class="pbtns" id="pbtns"></div>
+        <div class="pinfo" id="pinfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="play">
+    <h2>⚡ Play &amp; train</h2>
+    <p class="sub">All free. Lichess has no ads and no premium tier at all; Chess.com's free account covers everything linked here.</p>
+    <div class="grid">
+      <a class="card" href="https://lichess.org/learn" target="_blank" rel="noopener"><span class="tag t-learn">Learn</span><h4>Lichess Learn</h4><p>Interactive lessons: pieces, captures, checkmate, and more. Best first stop.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://www.chess.com/lessons" target="_blank" rel="noopener"><span class="tag t-learn">Learn</span><h4>Chess.com Lessons</h4><p>Bite-size video lessons and practice. The free account includes a good set.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/practice" target="_blank" rel="noopener"><span class="tag t-learn">Learn</span><h4>Lichess Practice</h4><p>Guided drills: basic checkmates, tactics, endgames. Learn by doing.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/training" target="_blank" rel="noopener"><span class="tag t-puzzle">Puzzles</span><h4>Lichess Puzzles</h4><p>Unlimited tactics puzzles that adapt to your level. Do 10 a day!</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/storm" target="_blank" rel="noopener"><span class="tag t-puzzle">Puzzles</span><h4>Puzzle Storm</h4><p>Solve as many puzzles as possible before the clock runs out. Beat your high score.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/racer" target="_blank" rel="noopener"><span class="tag t-puzzle">Puzzles</span><h4>Puzzle Racer</h4><p>Race friends solving puzzles at the same time. Pure fun.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/setup/ai" target="_blank" rel="noopener"><span class="tag t-play">Play</span><h4>Play the computer</h4><p>Start at level 1 and work your way up. Perfect for practicing without pressure.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org" target="_blank" rel="noopener"><span class="tag t-play">Play</span><h4>Play online (Lichess)</h4><p>Free games vs. real people. Start with 10+0 or 15+10 games so you have time to think.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://www.chess.com/play/computer" target="_blank" rel="noopener"><span class="tag t-play">Play</span><h4>Chess.com bots</h4><p>Play bots with personalities and get hints when you're stuck.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/opening" target="_blank" rel="noopener"><span class="tag t-learn">Explore</span><h4>Opening Explorer</h4><p>See which openings are popular and how they score. Great once you know the basics.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/tv" target="_blank" rel="noopener"><span class="tag t-video">Watch</span><h4>Lichess TV</h4><p>Watch top players' live games. Try to guess the next move before they play it.</p><span class="go">Open →</span></a>
+      <a class="card" href="https://lichess.org/analysis" target="_blank" rel="noopener"><span class="tag t-learn">Analyse</span><h4>Analysis board</h4><p>Paste in your game and let the free engine show your mistakes. That's how you improve fastest.</p><span class="go">Open →</span></a>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>📺 Watch &amp; learn (YouTube)</h2>
+    <p class="sub">Free channels with beginner-friendly and fun content. Search each channel for "beginner" or "openings" playlists.</p>
+    <div class="grid">
+      <a class="card" href="https://www.youtube.com/@GothamChess" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>GothamChess</h4><p>High energy, memes, and clear lessons. Big on openings and beginner series.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@eric-rosen" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Eric Rosen</h4><p>Friendly and fun, famous for trappy openings and "stafford gambit" style chaos.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@DanielNaroditskyGM" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Daniel Naroditsky</h4><p>Grandmaster who explains his thinking out loud. His "speedrun" series teaches how to climb ratings.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@HangingPawns" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Hanging Pawns</h4><p>Great structured lessons on strategy and improving your game.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@chess" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Chess.com</h4><p>Lessons, game breakdowns, and big tournaments to watch.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@chessnetwork" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>ChessNetwork</h4><p>Calm, clear explanations of famous games and ideas.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@agadmator" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>agadmator</h4><p>Stories of legendary games. Great for seeing what brilliant chess looks like.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@STLChessClub" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Saint Louis Chess Club</h4><p>Elite tournaments and lectures from the top of the chess world.</p><span class="go">Watch →</span></a>
+    </div>
+  </section>
+
+  <section id="books">
+    <h2>📚 Free books</h2>
+    <p class="sub">Classic books that are in the public domain, so they're completely free to read online. Older notation and language, but the ideas are gold.</p>
+    <div class="grid">
+      <a class="card" href="https://www.gutenberg.org/ebooks/search/?query=capablanca+chess+fundamentals" target="_blank" rel="noopener"><span class="tag t-book">Book</span><h4>Chess Fundamentals</h4><p>José Raúl Capablanca, world champion. Clear, simple, and still one of the best beginner books ever.</p><span class="go">Read free →</span></a>
+      <a class="card" href="https://www.gutenberg.org/ebooks/search/?query=lasker+chess" target="_blank" rel="noopener"><span class="tag t-book">Book</span><h4>Common Sense in Chess</h4><p>Emanuel Lasker. Short lectures on how to think about the game.</p><span class="go">Read free →</span></a>
+      <a class="card" href="https://www.gutenberg.org/ebooks/search/?query=chess" target="_blank" rel="noopener"><span class="tag t-book">Library</span><h4>Project Gutenberg: Chess</h4><p>All the chess books in Gutenberg's free library, ready to read or download.</p><span class="go">Browse →</span></a>
+      <a class="card" href="https://archive.org/search?query=chess+openings+beginner&amp;and%5B%5D=mediatype%3A%22texts%22" target="_blank" rel="noopener"><span class="tag t-book">Library</span><h4>Internet Archive</h4><p>Thousands of scanned chess books you can borrow or read for free.</p><span class="go">Browse →</span></a>
+      <a class="card" href="https://lichess.org/study" target="_blank" rel="noopener"><span class="tag t-learn">Studies</span><h4>Lichess Studies</h4><p>Community-made interactive lessons and annotated games. Search any topic you're curious about.</p><span class="go">Browse →</span></a>
+    </div>
+  </section>
+
+  <section id="tips">
+    <h2>🧠 Rules of a smart player</h2>
+    <p class="sub">Eight habits that win more games than any opening trick.</p>
+    <div class="tips">
+      <div class="tip"><b>Blunder check</b><span>Before every move ask: "What does this move leave undefended? What can they capture or check?"</span></div>
+      <div class="tip"><b>Control the center</b><span>Pawns and pieces on e4, d4, e5, d5 have more power and more choices.</span></div>
+      <div class="tip"><b>Develop your pieces</b><span>Knights and bishops out early. Don't move the same piece twice in the opening without a reason.</span></div>
+      <div class="tip"><b>Castle early</b><span>Tuck your king away and connect your rooks. Safe king, calm mind.</span></div>
+      <div class="tip"><b>Look for checks, captures, threats</b><span>Scan these three first on every move, for you AND your opponent.</span></div>
+      <div class="tip"><b>Do puzzles daily</b><span>10 minutes a day beats 2 hours once a week. Tactics are 80% of beginner games.</span></div>
+      <div class="tip"><b>Review your losses</b><span>Every loss is a lesson. Use the analysis board and find the move where it went wrong.</span></div>
+      <div class="tip"><b>Stay cool</b><span>Everyone blunders, even world champions. Shake hands, say "gg," play again.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="parent"><b>👋 For parents:</b> every link goes to a free resource. Lichess is non-profit and ad-free; Chess.com and YouTube show some ads and promote paid plans, which aren't needed here. Online games include chat with strangers, so it's worth setting up the account together and turning off chat in the settings. This site stores progress only in the browser (no accounts, no tracking).</div>
+  </section>
+</div>
+
+<footer>Made for a future grandmaster ♟ — every resource linked here is free.</footer>
+
+<script>
+const GL={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+function buildBoard(el){el.innerHTML="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){const d=document.createElement("div");d.className="sq "+((r+c)%2?"d":"l");d.dataset.r=r;d.dataset.c=c;el.appendChild(d)}}
+function sqAt(el,r,c){return el.children[r*8+c]}
+function putPiece(el,r,c,p,color){sqAt(el,r,c).innerHTML=`<span class="${color}">${GL[p]}</span>`}
+
+// hero board: a famous game position (Opera Game, before 16.Qb8+)
+const hb=document.getElementById("heroBoard");buildBoard(hb);
+const back="RNBQKBNR";
+for(let c=0;c<8;c++){putPiece(hb,7,c,back[c],"w");putPiece(hb,6,c,"P","w");putPiece(hb,0,c,back[c],"b");putPiece(hb,1,c,"P","b")}
+// little animation: shuffle a few opening moves
+const script=[[6,4,4,4],[1,4,3,4],[7,6,5,5],[0,1,2,2],[7,5,4,2],[0,6,2,5]];
+let si=0;
+function mv(b,[r1,c1,r2,c2]){const s=sqAt(b,r1,c1),t=sqAt(b,r2,c2);t.innerHTML=s.innerHTML;s.innerHTML=""}
+setInterval(()=>{if(si<script.length){mv(hb,script[si++])}else{si=0;hb.innerHTML="";buildBoard(hb);for(let c=0;c<8;c++){putPiece(hb,7,c,back[c],"w");putPiece(hb,6,c,"P","w");putPiece(hb,0,c,back[c],"b");putPiece(hb,1,c,"P","b")}}},1400);
+
+// pieces explorer
+const PIECES={
+ K:{n:"King",v:"Priceless",d:["One square in any direction.","Can never move into check.","Castling: king hops two squares toward a rook, and the rook jumps over."],tip:"Protect it. Lose the king = lose the game."},
+ Q:{n:"Queen",v:"9 points",d:["Any number of squares in a straight line or diagonal.","Combines rook + bishop."],tip:"Powerful, but don't bring her out too early or she'll get chased."},
+ R:{n:"Rook",v:"5 points",d:["Any number of squares along rows and columns.","Loves open files."],tip:"Rooks get strong late in the game. Connect them by castling."},
+ B:{n:"Bishop",v:"3 points",d:["Any number of squares diagonally.","Stays on one colour its whole life."],tip:"Two bishops together are a strong team."},
+ N:{n:"Knight",v:"3 points",d:["Moves in an L-shape: 2 squares one way, 1 to the side.","The only piece that can jump over others."],tip:"Knights love the center. A knight on the rim is dim."},
+ P:{n:"Pawn",v:"1 point",d:["Moves forward 1 square (2 on its first move).","Captures diagonally, one square.","Reaches the far end? It promotes, usually to a queen!"],tip:"Pawns are the soul of chess: they decide the structure of the game."}
+};
+const pb=document.getElementById("pBoard");let cur="N";
+function moves(p,r,c){
+ const out=[],caps=[];const enemy=[[r-1,c-1],[r-1,c+1]];
+ const inb=(a,b)=>a>=0&&a<8&&b>=0&&b<8;
+ const slide=dirs=>dirs.forEach(([dr,dc])=>{let a=r+dr,b=c+dc;while(inb(a,b)){out.push([a,b]);a+=dr;b+=dc}});
+ const D=[[1,1],[1,-1],[-1,1],[-1,-1]],O=[[1,0],[-1,0],[0,1],[0,-1]];
+ if(p==="Q")slide([...D,...O]);
+ if(p==="R")slide(O);
+ if(p==="B")slide(D);
+ if(p==="K")[...D,...O].forEach(([dr,dc])=>inb(r+dr,c+dc)&&out.push([r+dr,c+dc]));
+ if(p==="N")[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(([dr,dc])=>inb(r+dr,c+dc)&&out.push([r+dr,c+dc]));
+ if(p==="P"){out.push([r-1,c]);if(r===6)out.push([r-2,c]);enemy.forEach(([a,b])=>inb(a,b)&&caps.push([a,b]))}
+ return {out,caps};
+}
+function drawPiece(){
+ buildBoard(pb);const r=p0r,c=p0c;
+ sqAt(pb,r,c).classList.add("here");putPiece(pb,r,c,cur,"w");
+ const m=moves(cur,r,c);
+ m.out.forEach(([a,b])=>sqAt(pb,a,b).classList.add("dot"));
+ m.caps.forEach(([a,b])=>sqAt(pb,a,b).classList.add("cap"));
+ const P=PIECES[cur];
+ document.getElementById("pinfo").innerHTML=`<h3>${GL[cur]} ${P.n} <span class="val">· ${P.v}</span></h3><ul>${P.d.map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin-top:12px"><b style="color:var(--neon)">Pro tip:</b> <span style="color:var(--mute)">${P.tip}</span></p><p style="margin-top:10px;color:var(--mute);font-size:.85rem">Tip: click any square on the board to move the piece there.</p>`;
+ document.querySelectorAll(".pbtn").forEach(b=>b.classList.toggle("on",b.dataset.p===cur));
+}
+let p0r=4,p0c=3;
+document.getElementById("pbtns").innerHTML=Object.keys(PIECES).map(k=>`<button class="pbtn" data-p="${k}"><span class="g">${GL[k]}</span>${PIECES[k].n}</button>`).join("");
+document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{cur=b.dataset.p;drawPiece()});
+pb.addEventListener("click",e=>{const s=e.target.closest(".sq");if(!s)return;p0r=+s.dataset.r;p0c=+s.dataset.c;drawPiece()});
+drawPiece();
+
+// quests
+const LEVELS=[
+ {id:"rookie",c:"#39ff9c",name:"Rookie",rating:"Rating: 0–600",desc:"Learn the rules and how the pieces move.",quests:[
+  ["Finish the Lichess Learn lessons","Chess basics, pieces, and checkmates.","https://lichess.org/learn",50],
+  ["Memorise piece values","Pawn 1, Knight 3, Bishop 3, Rook 5, Queen 9. See the Pieces section.","#pieces",20],
+  ["Play 3 games vs. the computer (level 1–2)","Don't worry about winning yet.","https://lichess.org/setup/ai",30],
+  ["Checkmate with King + Queen vs King","Practice section → Basic checkmates.","https://lichess.org/practice",40],
+  ["Learn castling, en passant, and promotion","The 'special moves' that trip everyone up.","https://lichess.org/learn",30]]},
+ {id:"tactician",c:"#35d4ff",name:"Tactician",rating:"Rating: 600–1000",desc:"Spot forks, pins, and skewers. Stop hanging pieces.",quests:[
+  ["Solve 50 Lichess puzzles","Spread over a few days.","https://lichess.org/training",60],
+  ["Learn the Scholar's Mate and how to defend it","Every player gets hit by it once.","https://lichess.org/study",30],
+  ["Watch one beginner series","GothamChess or Hanging Pawns.","#videos",30],
+  ["Score 10+ in Puzzle Storm","Then try to beat it.","https://lichess.org/storm",50],
+  ["Play 10 online games","Use 10+0 or slower. No bullet yet.","https://lichess.org",50],
+  ["Checkmate with 2 rooks (ladder mate)","Quick, satisfying.","https://lichess.org/practice",40]]},
+ {id:"strategist",c:"#ffc83d",name:"Strategist",rating:"Rating: 1000–1400",desc:"Choose an opening you like. Build real plans.",quests:[
+  ["Pick one opening as White and one as Black","Italian Game, London System, Caro-Kann, etc. Stick with them.","https://lichess.org/opening",60],
+  ["Analyse 5 of your own losses","Find the move where it went wrong.","https://lichess.org/analysis",80],
+  ["Read the first chapters of Chess Fundamentals","Capablanca. Free book.","#books",60],
+  ["Learn the key endgames","King + pawn vs King, Lucena, Philidor.","https://lichess.org/practice",70],
+  ["Reach 1000 on Lichess","The big one.","https://lichess.org",100]]},
+ {id:"challenger",c:"#9b6bff",name:"Challenger",rating:"Rating: 1400–1800",desc:"Deeper strategy, calculation, and competition.",quests:[
+  ["Do 300 puzzles total","Quality over quantity: think before you click.","https://lichess.org/training",100],
+  ["Play a Lichess Swiss or Arena tournament","Free and fun.","https://lichess.org/tournament",80],
+  ["Study one famous game per week","agadmator or St. Louis Chess Club.","#videos",80],
+  ["Join a school or local chess club","Playing over the board is a different skill.","https://www.google.com/search?q=chess+club+near+me+for+kids",120]]},
+ {id:"master",c:"#ff3d8b",name:"Grandmaster Mode",rating:"Rating: 1800+",desc:"Long-term mastery. Bring the patience.",quests:[
+  ["Play your first over-the-board tournament","Your local federation or scholastic events.","https://www.google.com/search?q=scholastic+chess+tournament+near+me",150],
+  ["Teach a friend or family member how to play","The best way to learn is to teach.","#path",100],
+  ["Beat your dad 🏆","Respect.","#path",200]]}
+];
+const RANKS=[[0,"♟","Pawn"],[100,"♞","Knight"],[250,"♝","Bishop"],[450,"♜","Rook"],[700,"♛","Queen"],[1000,"♚","Grandmaster"]];
+const KEY="chessquest.v1";
+let done=JSON.parse(localStorage.getItem(KEY)||"{}");
+const lv=document.getElementById("levels");
+function render(){
+ lv.innerHTML=LEVELS.map((L,i)=>{
+  const d=L.quests.filter((q,j)=>done[L.id+j]).length;
+  return `<div class="level" style="--c:${L.c}"><div class="lvhead"><span class="lvnum">Level ${i+1}</span><h3>${L.name}</h3><span class="rating">${L.rating}</span></div>
+  <p>${L.desc}</p><div class="bar"><div style="width:${d/L.quests.length*100}%"></div></div>
+  ${L.quests.map((q,j)=>`<label class="quest ${done[L.id+j]?"done":""}"><input type="checkbox" data-k="${L.id+j}" ${done[L.id+j]?"checked":""}><div class="qt">${q[0]}<small>${q[1]} <a href="${q[2]}" ${q[2][0]!=="#"?'target="_blank" rel="noopener"':""}>Go →</a></small></div><span class="xp">+${q[3]} XP</span></label>`).join("")}</div>`}).join("");
+ let xp=0;LEVELS.forEach(L=>L.quests.forEach((q,j)=>{if(done[L.id+j])xp+=q[3]}));
+ let ri=0;RANKS.forEach((r,i)=>{if(xp>=r[0])ri=i});
+ const nxt=RANKS[ri+1];
+ document.getElementById("rankIcon").textContent=RANKS[ri][1];
+ document.getElementById("rankName").textContent=RANKS[ri][2];
+ document.getElementById("rankSub").textContent=xp+" XP";
+ document.getElementById("navxp").textContent=xp+" XP";
+ document.getElementById("xpFill").style.width=(nxt?(xp-RANKS[ri][0])/(nxt[0]-RANKS[ri][0])*100:100)+"%";
+ document.getElementById("xpNext").textContent=nxt?`${nxt[0]-xp} XP to ${nxt[2]}`:"Max rank reached. Legend.";
+}
+lv.addEventListener("change",e=>{if(e.target.dataset.k){done[e.target.dataset.k]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(done));render()}});
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all progress?")){done={};localStorage.removeItem(KEY);render()}};
+render();
+</script>
+</body>
+</html>
