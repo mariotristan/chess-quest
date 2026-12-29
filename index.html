@@ -28,7 +28,9 @@ nav b{font-size:1.15rem;letter-spacing:.5px}
 nav b span{color:var(--neon)}
 nav a{color:var(--mute);font-weight:600;font-size:.92rem}
 nav a:hover{color:var(--text);text-decoration:none}
-.xpmini{margin-left:auto;background:var(--card2);border:1px solid var(--line);padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem;color:var(--gold)}
+.lang{margin-left:auto;background:var(--card2);border:1px solid var(--line);color:var(--text);padding:4px 12px;border-radius:99px;font-weight:800;font-size:.85rem;cursor:pointer}
+.lang:hover{border-color:var(--neon)}
+.xpmini{background:var(--card2);border:1px solid var(--line);padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem;color:var(--gold)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:60px 0 40px}
@@ -67,6 +69,7 @@ h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;margin-bottom:6px}
 .t-play{background:#39ff9c22;color:var(--neon)} .t-learn{background:#35d4ff22;color:var(--cyan)}
 .t-video{background:#ff3d8b22;color:var(--pink)} .t-book{background:#ffc83d22;color:var(--gold)}
 .t-puzzle{background:#9b6bff22;color:var(--purple)}
+.mv{font-family:ui-monospace,Menlo,monospace;color:var(--neon);font-weight:700;font-size:.85rem}
 .go{font-weight:800;font-size:.9rem;margin-top:6px}
 
 /* pieces */
@@ -120,13 +123,15 @@ h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;margin-bottom:6px}
 footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:.88rem}
 
 @media(max-width:800px){.hero,.pieces{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}}
+body:not(.es) .es-only{display:none}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <b>♞ CHESS<span>QUEST</span></b>
-  <a href="#path">Quest Path</a><a href="#pieces">Pieces</a><a href="#play">Play</a><a href="#videos">Videos</a><a href="#books">Books</a><a href="#tips">Tips</a>
+  <a href="#path">Quest Path</a><a href="#pieces">Pieces</a><a href="#play">Play</a><a href="#videos">Videos</a><a href="#books">Books</a><a href="#streamers">Streamers</a><a href="#openings">Openings</a><a href="#movies">Movies</a><a href="#tips">Tips</a>
+  <button class="lang" id="langBtn" aria-label="Language">🇲🇽 ES</button>
   <div class="xpmini" id="navxp">0 XP</div>
 </div></nav>
 
@@ -196,6 +201,7 @@ footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:.88r
       <a class="card" href="https://www.youtube.com/@HangingPawns" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Hanging Pawns</h4><p>Great structured lessons on strategy and improving your game.</p><span class="go">Watch →</span></a>
       <a class="card" href="https://www.youtube.com/@chess" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Chess.com</h4><p>Lessons, game breakdowns, and big tournaments to watch.</p><span class="go">Watch →</span></a>
       <a class="card" href="https://www.youtube.com/@chessnetwork" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>ChessNetwork</h4><p>Calm, clear explanations of famous games and ideas.</p><span class="go">Watch →</span></a>
+      <a class="card es-only" href="https://www.youtube.com/@chesscomes" target="_blank" rel="noopener"><span class="tag t-video">Canal</span><h4>Chess.com en Español</h4><p>Lecciones, análisis de partidas y torneos en español.</p><span class="go">Ver →</span></a>
       <a class="card" href="https://www.youtube.com/@agadmator" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>agadmator</h4><p>Stories of legendary games. Great for seeing what brilliant chess looks like.</p><span class="go">Watch →</span></a>
       <a class="card" href="https://www.youtube.com/@STLChessClub" target="_blank" rel="noopener"><span class="tag t-video">Channel</span><h4>Saint Louis Chess Club</h4><p>Elite tournaments and lectures from the top of the chess world.</p><span class="go">Watch →</span></a>
     </div>
@@ -210,6 +216,43 @@ footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:.88r
       <a class="card" href="https://www.gutenberg.org/ebooks/search/?query=chess" target="_blank" rel="noopener"><span class="tag t-book">Library</span><h4>Project Gutenberg: Chess</h4><p>All the chess books in Gutenberg's free library, ready to read or download.</p><span class="go">Browse →</span></a>
       <a class="card" href="https://archive.org/search?query=chess+openings+beginner&amp;and%5B%5D=mediatype%3A%22texts%22" target="_blank" rel="noopener"><span class="tag t-book">Library</span><h4>Internet Archive</h4><p>Thousands of scanned chess books you can borrow or read for free.</p><span class="go">Browse →</span></a>
       <a class="card" href="https://lichess.org/study" target="_blank" rel="noopener"><span class="tag t-learn">Studies</span><h4>Lichess Studies</h4><p>Community-made interactive lessons and annotated games. Search any topic you're curious about.</p><span class="go">Browse →</span></a>
+    </div>
+  </section>
+
+  <section id="streamers">
+    <h2>🔴 Streamers to follow</h2>
+    <p class="sub">Live chess, commentary, and personality. Great for seeing how strong players think. Streams are live and unmoderated chat can get rowdy, so watch together or use VODs on YouTube.</p>
+    <div class="grid">
+      <a class="card" href="https://www.twitch.tv/gmhikaru" target="_blank" rel="noopener"><span class="tag t-video">Stream</span><h4>Hikaru Nakamura</h4><p>Top-5 grandmaster and the most-watched chess streamer. Insane speed chess.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.twitch.tv/gothamchess" target="_blank" rel="noopener"><span class="tag t-video">Stream</span><h4>GothamChess (Twitch)</h4><p>Levy Rozman live: game reviews, viewer games, and big events.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@AnnaCramling" target="_blank" rel="noopener"><span class="tag t-video">Stream</span><h4>Anna Cramling</h4><p>WIM who streams and vlogs from tournaments. Relaxed, friendly, and very watchable.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@BotezLive" target="_blank" rel="noopener"><span class="tag t-video">Stream</span><h4>BotezLive</h4><p>Alexandra and Andrea Botez: chess with humor, challenges, and guests.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@chessbrah" target="_blank" rel="noopener"><span class="tag t-video">Stream</span><h4>chessbrah</h4><p>Fun team streams with grandmasters, blitz, and banter.</p><span class="go">Watch →</span></a>
+      <a class="card" href="https://www.youtube.com/@GMHikaru" target="_blank" rel="noopener"><span class="tag t-video">Stream</span><h4>GMHikaru (YouTube)</h4><p>Hikaru's YouTube channel: clips and full streams.</p><span class="go">Watch →</span></a>
+    </div>
+  </section>
+
+  <section id="openings">
+    <h2>♟ Openings to try</h2>
+    <p class="sub">Don't memorise 20 moves. Learn the first few and understand the ideas. Tap one to explore it for free on Lichess.</p>
+    <div class="grid">
+      <a class="card" href="https://lichess.org/opening/Italian_Game" target="_blank" rel="noopener"><span class="tag t-learn">Opening</span><h4>Italian Game</h4><span class="mv">1.e4 e5 2.Nf3 Nc6 3.Bc4</span><p>Classic and simple: fast development and attacking chances. Perfect first opening as White.</p><span class="go">Explore →</span></a>
+      <a class="card" href="https://lichess.org/opening/London_System" target="_blank" rel="noopener"><span class="tag t-learn">Opening</span><h4>London System</h4><span class="mv">1.d4 2.Bf4</span><p>A solid setup you can play against almost anything. Low theory, easy to learn.</p><span class="go">Explore →</span></a>
+      <a class="card" href="https://lichess.org/opening/Queen%27s_Gambit" target="_blank" rel="noopener"><span class="tag t-learn">Opening</span><h4>Queen's Gambit</h4><span class="mv">1.d4 d5 2.c4</span><p>Offer a pawn to take the center. One of the oldest and best openings.</p><span class="go">Explore →</span></a>
+      <a class="card" href="https://lichess.org/opening/Ruy_Lopez" target="_blank" rel="noopener"><span class="tag t-learn">Opening</span><h4>Ruy Lopez</h4><span class="mv">1.e4 e5 2.Nf3 Nc6 3.Bb5</span><p>The 'Spanish Game'. Deep and strategic, played by world champions for 150 years.</p><span class="go">Explore →</span></a>
+      <a class="card" href="https://lichess.org/opening/Caro-Kann_Defense" target="_blank" rel="noopener"><span class="tag t-learn">Opening</span><h4>Caro-Kann Defense</h4><span class="mv">1.e4 c6</span><p>Rock-solid reply to 1.e4 for Black. Safe king, good structure.</p><span class="go">Explore →</span></a>
+      <a class="card" href="https://lichess.org/opening/Sicilian_Defense" target="_blank" rel="noopener"><span class="tag t-learn">Opening</span><h4>Sicilian Defense</h4><span class="mv">1.e4 c5</span><p>The most popular reply to 1.e4. Sharp, unbalanced, and full of counterattack.</p><span class="go">Explore →</span></a>
+      <a class="card" href="https://lichess.org/opening/Scandinavian_Defense" target="_blank" rel="noopener"><span class="tag t-learn">Opening</span><h4>Scandinavian Defense</h4><span class="mv">1.e4 d5</span><p>Black challenges the center right away. Few moves to learn.</p><span class="go">Explore →</span></a>
+    </div>
+  </section>
+
+  <section id="movies">
+    <h2>🎬 Chess on screen</h2>
+    <p class="sub">Free to watch or borrow. Most famous chess films are on paid streaming, so they aren't linked here, but your public library app may have them.</p>
+    <div class="grid">
+      <a class="card" href="https://archive.org/details/chess-fever-1925-by-vsevolod-pudovkin-and-nikolai-shpikovsky" target="_blank" rel="noopener"><span class="tag t-video">Film</span><h4>Chess Fever (1925)</h4><p>A funny Soviet silent film about a man so obsessed with chess he forgets everything else. Public domain, free on the Internet Archive.</p><span class="go">Watch free →</span></a>
+      <a class="card" href="https://libbyapp.com" target="_blank" rel="noopener"><span class="tag t-book">Library</span><h4>Borrow with your library card</h4><p>Films like <i>Searching for Bobby Fischer</i> and <i>The Queen's Gambit</i> may be free through Libby or Hoopla with a library card. Availability varies, so check.</p><span class="go">Libby →</span></a>
+      <a class="card" href="https://www.youtube.com/results?search_query=chess+documentary" target="_blank" rel="noopener"><span class="tag t-video">Docs</span><h4>Chess documentaries on YouTube</h4><p>Search YouTube for documentaries on Magnus Carlsen, Garry Kasparov vs. Deep Blue, and Bobby Fischer. Many are free, availability varies.</p><span class="go">Search →</span></a>
     </div>
   </section>
 
@@ -229,11 +272,183 @@ footer{text-align:center;color:var(--mute);padding:40px 20px 60px;font-size:.88r
   </section>
 
   <section>
-    <div class="parent"><b>👋 For parents:</b> every link goes to a free resource. Lichess is non-profit and ad-free; Chess.com and YouTube show some ads and promote paid plans, which aren't needed here. Online games include chat with strangers, so it's worth setting up the account together and turning off chat in the settings. This site stores progress only in the browser (no accounts, no tracking).</div>
+    <div class="parent"><b>👋 For parents:</b> <span>every link goes to a free resource. Lichess is non-profit and ad-free; Chess.com and YouTube show some ads and promote paid plans, which aren't needed here. Online games include chat with strangers, so it's worth setting up the account together and turning off chat in the settings. This site stores progress only in the browser (no accounts, no tracking).</span></div>
   </section>
 </div>
 
 <footer>Made for a future grandmaster ♟ — every resource linked here is free.</footer>
+
+<script>
+let LANG=localStorage.getItem("chessquest.lang")||((navigator.language||"").toLowerCase().startsWith("es")?"es":"en");
+const ES={
+"Quest Path":"Ruta de misiones","Pieces":"Piezas","Play":"Jugar","Videos":"Videos","Books":"Libros","Tips":"Consejos",
+'Think <span class="grad">ten moves</span> ahead.':'Piensa <span class="grad">diez jugadas</span> adelante.',
+'Your free path from "how does the knight move?" to beating your friends (and maybe your dad). Complete quests, earn XP, climb the ranks.':'Tu camino gratis desde "¿cómo se mueve el caballo?" hasta ganarle a tus amigos (y quizá a tu papá). Completa misiones, gana XP y sube de rango.',
+"Start Quest ▶":"Empezar ▶","Play now":"Jugar ya",
+"100% free":"100% gratis","No paywalls":"Sin pagos","Beginner → Club player":"De principiante a jugador de club",
+"🎮 The Quest Path":"🎮 La ruta de misiones",
+"Five levels. Tick off quests as you finish them — your progress is saved in this browser.":"Cinco niveles. Marca las misiones al terminarlas — tu progreso se guarda en este navegador.",
+"reset progress":"reiniciar progreso",
+"♞ Meet the pieces":"♞ Conoce las piezas",
+"Tap a piece to see where it can go. Green dots = moves, pink ring = captures.":"Toca una pieza para ver a dónde puede ir. Puntos verdes = movimientos, aro rosa = capturas.",
+"⚡ Play &amp; train":"⚡ Juega y entrena",
+"All free. Lichess has no ads and no premium tier at all; Chess.com's free account covers everything linked here.":"Todo gratis. Lichess no tiene anuncios ni plan premium; la cuenta gratuita de Chess.com cubre todo lo que enlazamos aquí.",
+"Learn":"Aprende","Puzzles":"Problemas","Explore":"Explora","Watch":"Mira","Analyse":"Analiza","Channel":"Canal","Book":"Libro","Library":"Biblioteca","Studies":"Estudios",
+"Open →":"Abrir →","Watch →":"Ver →","Read free →":"Leer gratis →","Browse →":"Explorar →",
+"Lichess Learn":"Lichess Aprende",
+"Interactive lessons: pieces, captures, checkmate, and more. Best first stop.":"Lecciones interactivas: piezas, capturas, jaque mate y más. La mejor primera parada.",
+"Chess.com Lessons":"Lecciones de Chess.com",
+"Bite-size video lessons and practice. The free account includes a good set.":"Lecciones en video cortas y práctica. La cuenta gratis incluye un buen conjunto.",
+"Lichess Practice":"Práctica de Lichess",
+"Guided drills: basic checkmates, tactics, endgames. Learn by doing.":"Ejercicios guiados: mates básicos, tácticas, finales. Aprende haciendo.",
+"Lichess Puzzles":"Problemas de Lichess",
+"Unlimited tactics puzzles that adapt to your level. Do 10 a day!":"Problemas de táctica ilimitados que se adaptan a tu nivel. ¡Haz 10 al día!",
+"Puzzle Storm":"Tormenta de problemas",
+"Solve as many puzzles as possible before the clock runs out. Beat your high score.":"Resuelve cuantos problemas puedas antes de que se acabe el tiempo. Supera tu récord.",
+"Puzzle Racer":"Carrera de problemas",
+"Race friends solving puzzles at the same time. Pure fun.":"Compite con tus amigos resolviendo problemas al mismo tiempo. Pura diversión.",
+"Play the computer":"Juega contra la computadora",
+"Start at level 1 and work your way up. Perfect for practicing without pressure.":"Empieza en el nivel 1 y ve subiendo. Perfecto para practicar sin presión.",
+"Play online (Lichess)":"Juega en línea (Lichess)",
+"Free games vs. real people. Start with 10+0 or 15+10 games so you have time to think.":"Partidas gratis contra personas reales. Empieza con partidas de 10+0 o 15+10 para tener tiempo de pensar.",
+"Chess.com bots":"Bots de Chess.com",
+"Play bots with personalities and get hints when you're stuck.":"Juega contra bots con personalidad y pide pistas cuando te atores.",
+"Opening Explorer":"Explorador de aperturas",
+"See which openings are popular and how they score. Great once you know the basics.":"Mira qué aperturas son populares y qué tan bien funcionan. Genial cuando ya sabes lo básico.",
+"Lichess TV":"Lichess TV",
+"Watch top players' live games. Try to guess the next move before they play it.":"Mira partidas en vivo de los mejores jugadores. Intenta adivinar la siguiente jugada antes de que la hagan.",
+"Analysis board":"Tablero de análisis",
+"Paste in your game and let the free engine show your mistakes. That's how you improve fastest.":"Pega tu partida y deja que el motor gratis te muestre tus errores. Así se mejora más rápido.",
+"📺 Watch &amp; learn (YouTube)":"📺 Mira y aprende (YouTube)",
+'Free channels with beginner-friendly and fun content. Search each channel for "beginner" or "openings" playlists.':'Canales gratis con contenido divertido y para principiantes. Busca en cada canal listas de "principiantes" o "aperturas" (la mayoría está en inglés; activa los subtítulos en español).',
+"High energy, memes, and clear lessons. Big on openings and beginner series.":"Mucha energía, memes y lecciones claras. Fuerte en aperturas y series para principiantes.",
+'Friendly and fun, famous for trappy openings and "stafford gambit" style chaos.':'Amigable y divertido, famoso por aperturas con trampas y caos al estilo "gambito Stafford".',
+'Grandmaster who explains his thinking out loud. His "speedrun" series teaches how to climb ratings.':'Gran maestro que explica sus ideas en voz alta. Su serie "speedrun" enseña a subir de rating.',
+"Great structured lessons on strategy and improving your game.":"Excelentes lecciones ordenadas sobre estrategia y cómo mejorar tu juego.",
+"Lessons, game breakdowns, and big tournaments to watch.":"Lecciones, análisis de partidas y grandes torneos para ver.",
+"Calm, clear explanations of famous games and ideas.":"Explicaciones calmadas y claras de partidas famosas e ideas clave.",
+"Stories of legendary games. Great for seeing what brilliant chess looks like.":"Historias de partidas legendarias. Ideal para ver cómo luce el ajedrez brillante.",
+"Elite tournaments and lectures from the top of the chess world.":"Torneos de élite y conferencias de lo mejor del mundo del ajedrez.",
+"📚 Free books":"📚 Libros gratis",
+"Classic books that are in the public domain, so they're completely free to read online. Older notation and language, but the ideas are gold.":"Libros clásicos de dominio público, totalmente gratis para leer en línea. Notación y lenguaje antiguos, pero las ideas valen oro. (En inglés.)",
+"José Raúl Capablanca, world champion. Clear, simple, and still one of the best beginner books ever.":"José Raúl Capablanca, campeón mundial. Claro, sencillo y todavía uno de los mejores libros para principiantes.",
+"Emanuel Lasker. Short lectures on how to think about the game.":"Emanuel Lasker. Charlas cortas sobre cómo pensar el juego.",
+"Project Gutenberg: Chess":"Proyecto Gutenberg: Ajedrez",
+"All the chess books in Gutenberg's free library, ready to read or download.":"Todos los libros de ajedrez de la biblioteca gratuita de Gutenberg, listos para leer o descargar.",
+"Thousands of scanned chess books you can borrow or read for free.":"Miles de libros de ajedrez escaneados que puedes pedir prestados o leer gratis.",
+"Lichess Studies":"Estudios de Lichess",
+"Community-made interactive lessons and annotated games. Search any topic you're curious about.":"Lecciones interactivas y partidas comentadas hechas por la comunidad. Busca cualquier tema que te dé curiosidad.",
+"🧠 Rules of a smart player":"🧠 Reglas de un jugador inteligente",
+"Eight habits that win more games than any opening trick.":"Ocho hábitos que ganan más partidas que cualquier truco de apertura.",
+"Blunder check":"Revisa antes de mover","Before every move ask: \"What does this move leave undefended? What can they capture or check?\"":"Antes de cada jugada pregúntate: \"¿Qué deja sin defensa esta jugada? ¿Qué pueden capturar o darme de jaque?\"",
+"Control the center":"Controla el centro","Pawns and pieces on e4, d4, e5, d5 have more power and more choices.":"Los peones y piezas en e4, d4, e5, d5 tienen más poder y más opciones.",
+"Develop your pieces":"Desarrolla tus piezas","Knights and bishops out early. Don't move the same piece twice in the opening without a reason.":"Saca pronto caballos y alfiles. No muevas la misma pieza dos veces en la apertura sin una razón.",
+"Castle early":"Enroca pronto","Tuck your king away and connect your rooks. Safe king, calm mind.":"Esconde a tu rey y conecta tus torres. Rey seguro, mente tranquila.",
+"Look for checks, captures, threats":"Busca jaques, capturas y amenazas","Scan these three first on every move, for you AND your opponent.":"Revisa primero estas tres cosas en cada jugada, tuyas Y de tu rival.",
+"Do puzzles daily":"Haz problemas a diario","10 minutes a day beats 2 hours once a week. Tactics are 80% of beginner games.":"10 minutos al día valen más que 2 horas una vez por semana. La táctica es el 80% de las partidas de principiantes.",
+"Review your losses":"Revisa tus derrotas","Every loss is a lesson. Use the analysis board and find the move where it went wrong.":"Cada derrota es una lección. Usa el tablero de análisis y encuentra la jugada donde se torció.",
+"Stay cool":"Mantén la calma","Everyone blunders, even world champions. Shake hands, say \"gg,\" play again.":"Todos cometen errores, hasta los campeones mundiales. Dale la mano a tu rival, di \"gg\" y juega otra vez.",
+"👋 For parents:":"👋 Para papás:",
+"every link goes to a free resource. Lichess is non-profit and ad-free; Chess.com and YouTube show some ads and promote paid plans, which aren't needed here. Online games include chat with strangers, so it's worth setting up the account together and turning off chat in the settings. This site stores progress only in the browser (no accounts, no tracking).":"todos los enlaces llevan a recursos gratuitos. Lichess es una organización sin fines de lucro y no tiene anuncios; Chess.com y YouTube muestran algunos anuncios y promueven planes de pago, que aquí no hacen falta. Las partidas en línea incluyen chat con desconocidos, así que conviene crear la cuenta juntos y desactivar el chat en la configuración. Este sitio guarda el progreso solo en el navegador (sin cuentas ni rastreo).",
+"Made for a future grandmaster ♟ — every resource linked here is free.":"Hecho para un futuro gran maestro ♟ — todos los recursos enlazados aquí son gratis.",
+"Streamers":"Streamers",
+"Openings":"Aperturas",
+"Movies":"Películas",
+"🔴 Streamers to follow":"🔴 Streamers para seguir",
+"Live chess, commentary, and personality. Great for seeing how strong players think. Streams are live and unmoderated chat can get rowdy, so watch together or use VODs on YouTube.":"Ajedrez en vivo, comentarios y mucha personalidad. Ideal para ver cómo piensan los jugadores fuertes. Los directos tienen chat sin moderar que puede ponerse pesado, así que véanlos juntos o usen las repeticiones en YouTube. (Casi todo en inglés.)",
+"Stream":"Directo",
+"Opening":"Apertura",
+"Film":"Película",
+"Docs":"Documentales",
+"Top-5 grandmaster and the most-watched chess streamer. Insane speed chess.":"Gran maestro top 5 y el streamer de ajedrez más visto. Ajedrez rápido increíble.",
+"Levy Rozman live: game reviews, viewer games, and big events.":"Levy Rozman en vivo: análisis de partidas, partidas con el público y grandes eventos.",
+"WIM who streams and vlogs from tournaments. Relaxed, friendly, and very watchable.":"Maestra Internacional Femenil que transmite y hace vlogs desde torneos. Relajada, amigable y muy fácil de ver.",
+"Alexandra and Andrea Botez: chess with humor, challenges, and guests.":"Alexandra y Andrea Botez: ajedrez con humor, retos e invitados.",
+"Fun team streams with grandmasters, blitz, and banter.":"Directos divertidos en equipo con grandes maestros, blitz y bromas.",
+"Hikaru's YouTube channel: clips and full streams.":"El canal de YouTube de Hikaru: clips y directos completos.",
+"♟ Openings to try":"♟ Aperturas para probar",
+"Don't memorise 20 moves. Learn the first few and understand the ideas. Tap one to explore it for free on Lichess.":"No memorices 20 jugadas. Aprende las primeras y entiende las ideas. Toca una para explorarla gratis en Lichess.",
+"Italian Game":"Apertura Italiana",
+"Queen's Gambit":"Gambito de Dama",
+"Ruy Lopez":"Ruy López",
+"Caro-Kann Defense":"Defensa Caro-Kann",
+"Sicilian Defense":"Defensa Siciliana",
+"Scandinavian Defense":"Defensa Escandinava",
+"London System":"Sistema Londres",
+"Classic and simple: fast development and attacking chances. Perfect first opening as White.":"Clásica y sencilla: desarrollo rápido y opciones de ataque. Perfecta como primera apertura con blancas.",
+"A solid setup you can play against almost anything. Low theory, easy to learn.":"Un montaje sólido que puedes jugar contra casi todo. Poca teoría y fácil de aprender.",
+"Offer a pawn to take the center. One of the oldest and best openings.":"Ofreces un peón para tomar el centro. Una de las aperturas más antiguas y mejores.",
+"The 'Spanish Game'. Deep and strategic, played by world champions for 150 years.":"La 'Partida Española'. Profunda y estratégica, la juegan campeones mundiales desde hace 150 años.",
+"Rock-solid reply to 1.e4 for Black. Safe king, good structure.":"Respuesta sólida como roca a 1.e4 para las negras. Rey seguro y buena estructura.",
+"The most popular reply to 1.e4. Sharp, unbalanced, and full of counterattack.":"La respuesta más popular a 1.e4. Aguda, desequilibrada y llena de contraataque.",
+"Black challenges the center right away. Few moves to learn.":"Las negras desafían el centro de inmediato. Pocas jugadas que aprender.",
+"Explore →":"Explorar →",
+"🎬 Chess on screen":"🎬 Ajedrez en pantalla",
+"Free to watch or borrow. Most famous chess films are on paid streaming, so they aren't linked here, but your public library app may have them.":"Gratis para ver o pedir prestado. Las películas de ajedrez más famosas están en streaming de paga, por eso no las enlazamos, pero la app de tu biblioteca pública quizá las tenga.",
+"Chess Fever (1925)":"Fiebre de ajedrez (1925)",
+"A funny Soviet silent film about a man so obsessed with chess he forgets everything else. Public domain, free on the Internet Archive.":"Una divertida película muda soviética sobre un hombre tan obsesionado con el ajedrez que olvida todo lo demás. Dominio público, gratis en el Internet Archive.",
+"Watch free →":"Ver gratis →",
+"Borrow with your library card":"Pídelas prestadas con tu credencial de biblioteca",
+"Films like <i>Searching for Bobby Fischer</i> and <i>The Queen's Gambit</i> may be free through Libby or Hoopla with a library card. Availability varies, so check.":"Películas como <i>Searching for Bobby Fischer</i> y <i>The Queen's Gambit</i> (Gambito de dama) pueden ser gratis con Libby o Hoopla y una credencial de biblioteca. Depende de tu biblioteca, así que revisa.",
+"Libby →":"Libby →",
+"Chess documentaries on YouTube":"Documentales de ajedrez en YouTube",
+"Search YouTube for documentaries on Magnus Carlsen, Garry Kasparov vs. Deep Blue, and Bobby Fischer. Many are free, availability varies.":"Busca en YouTube documentales sobre Magnus Carlsen, Garry Kasparov contra Deep Blue y Bobby Fischer. Muchos son gratis, aunque cambia con el tiempo.",
+"Search →":"Buscar →"
+};
+const ES_UI={"Pro tip:":"Consejo pro:","Tip: click any square on the board to move the piece there.":"Truco: haz clic en cualquier casilla del tablero para mover la pieza ahí.","Level":"Nivel","Go →":"Ir →","XP to":"XP para","Max rank reached. Legend.":"Rango máximo alcanzado. Leyenda.","Reset all progress?":"¿Reiniciar todo el progreso?"};
+const t=s=>LANG==="es"&&ES_UI[s]||s;
+const ES_RANKS=["Peón","Caballo","Alfil","Torre","Dama","Gran Maestro"];
+const ES_PIECES={
+ K:{n:"Rey",v:"No tiene precio",d:["Una casilla en cualquier dirección.","Nunca puede moverse a una casilla en jaque.","Enroque: el rey salta dos casillas hacia una torre y la torre pasa por encima."],tip:"Protégelo. Si pierdes al rey, pierdes la partida."},
+ Q:{n:"Dama",v:"9 puntos",d:["Cualquier número de casillas en línea recta o diagonal.","Combina torre + alfil."],tip:"Es poderosa, pero no la saques muy pronto o te la perseguirán."},
+ R:{n:"Torre",v:"5 puntos",d:["Cualquier número de casillas por filas y columnas.","Le encantan las columnas abiertas."],tip:"Las torres se vuelven fuertes al final. Conéctalas enrocando."},
+ B:{n:"Alfil",v:"3 puntos",d:["Cualquier número de casillas en diagonal.","Se queda en un solo color toda su vida."],tip:"Los dos alfiles juntos son un gran equipo."},
+ N:{n:"Caballo",v:"3 puntos",d:["Se mueve en L: 2 casillas en una dirección y 1 hacia el lado.","Es la única pieza que puede saltar sobre las demás."],tip:"A los caballos les encanta el centro. Caballo en la orilla, caballo sin vida."},
+ P:{n:"Peón",v:"1 punto",d:["Avanza 1 casilla (2 en su primer movimiento).","Captura en diagonal, una casilla.","¿Llega al otro extremo? Se corona, ¡normalmente en dama!"],tip:"Los peones son el alma del ajedrez: definen la estructura de la partida."}
+};
+const ES_LEVELS={
+ rookie:{name:"Novato",rating:"Rating: 0–600",desc:"Aprende las reglas y cómo se mueven las piezas.",q:[
+  ["Termina las lecciones de Lichess Aprende","Conceptos básicos, piezas y jaques mates."],
+  ["Memoriza el valor de las piezas","Peón 1, caballo 3, alfil 3, torre 5, dama 9. Mira la sección de Piezas."],
+  ["Juega 3 partidas contra la computadora (nivel 1–2)","No te preocupes por ganar todavía."],
+  ["Da mate con rey + dama contra rey","Sección de Práctica → Mates básicos."],
+  ["Aprende enroque, al paso y coronación","Las 'jugadas especiales' que confunden a todos."]]},
+ tactician:{name:"Táctico",rating:"Rating: 600–1000",desc:"Detecta horquillas, clavadas y ataques por descubierto. Deja de regalar piezas.",q:[
+  ["Resuelve 50 problemas de Lichess","Repartidos en varios días."],
+  ["Aprende el mate del pastor y cómo defenderte","A todos nos lo hacen alguna vez."],
+  ["Mira una serie para principiantes","GothamChess o Hanging Pawns."],
+  ["Saca 10+ en Tormenta de problemas","Y luego intenta superarlo."],
+  ["Juega 10 partidas en línea","Usa 10+0 o más lento. Nada de bullet todavía."],
+  ["Da mate con 2 torres (mate de escalera)","Rápido y muy satisfactorio."]]},
+ strategist:{name:"Estratega",rating:"Rating: 1000–1400",desc:"Elige una apertura que te guste. Construye planes de verdad.",q:[
+  ["Elige una apertura con blancas y otra con negras","Italiana, Sistema Londres, Caro-Kann, etc. Quédate con ellas."],
+  ["Analiza 5 de tus propias derrotas","Encuentra la jugada donde se torció."],
+  ["Lee los primeros capítulos de Chess Fundamentals","Capablanca. Libro gratis."],
+  ["Aprende los finales clave","Rey + peón contra rey, Lucena, Philidor."],
+  ["Llega a 1000 en Lichess","La grande."]]},
+ challenger:{name:"Retador",rating:"Rating: 1400–1800",desc:"Estrategia más profunda, cálculo y competencia.",q:[
+  ["Haz 300 problemas en total","Calidad antes que cantidad: piensa antes de dar clic."],
+  ["Juega un torneo Suizo o Arena en Lichess","Gratis y divertido."],
+  ["Estudia una partida famosa por semana","agadmator o Saint Louis Chess Club."],
+  ["Únete a un club de ajedrez escolar o local","Jugar en tablero físico es otra habilidad."]]},
+ master:{name:"Modo Gran Maestro",rating:"Rating: 1800+",desc:"Maestría a largo plazo. Trae paciencia.",q:[
+  ["Juega tu primer torneo presencial","Tu federación o eventos escolares locales."],
+  ["Enséñale a un amigo o familiar a jugar","La mejor forma de aprender es enseñar."],
+  ["Gánale a tu papá 🏆","Respeto."]]}
+};
+// swap static text
+function applyStatic(){
+ document.querySelectorAll("body *").forEach(el=>{
+  if(el.closest("script")||el.id==="levels"||el.id==="pinfo"||el.id==="pbtns")return;
+  if(el.dataset.en===undefined){const k=el.innerHTML.trim();if(ES[k]!==undefined)el.dataset.en=k;}
+  if(el.dataset.en!==undefined)el.innerHTML=LANG==="es"?ES[el.dataset.en]:el.dataset.en;
+ });
+ document.documentElement.lang=LANG==="es"?"es-MX":"en";
+ document.body.classList.toggle("es",LANG==="es");
+ document.getElementById("langBtn").textContent=LANG==="es"?"🇺🇸 EN":"🇲🇽 ES";
+}
+applyStatic();
+</script>
 
 <script>
 const GL={K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
@@ -260,6 +475,7 @@ const PIECES={
  N:{n:"Knight",v:"3 points",d:["Moves in an L-shape: 2 squares one way, 1 to the side.","The only piece that can jump over others."],tip:"Knights love the center. A knight on the rim is dim."},
  P:{n:"Pawn",v:"1 point",d:["Moves forward 1 square (2 on its first move).","Captures diagonally, one square.","Reaches the far end? It promotes, usually to a queen!"],tip:"Pawns are the soul of chess: they decide the structure of the game."}
 };
+const pt=k=>LANG==="es"?{...PIECES[k],...ES_PIECES[k]}:PIECES[k];
 const pb=document.getElementById("pBoard");let cur="N";
 function moves(p,r,c){
  const out=[],caps=[];const enemy=[[r-1,c-1],[r-1,c+1]];
@@ -280,13 +496,15 @@ function drawPiece(){
  const m=moves(cur,r,c);
  m.out.forEach(([a,b])=>sqAt(pb,a,b).classList.add("dot"));
  m.caps.forEach(([a,b])=>sqAt(pb,a,b).classList.add("cap"));
- const P=PIECES[cur];
- document.getElementById("pinfo").innerHTML=`<h3>${GL[cur]} ${P.n} <span class="val">· ${P.v}</span></h3><ul>${P.d.map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin-top:12px"><b style="color:var(--neon)">Pro tip:</b> <span style="color:var(--mute)">${P.tip}</span></p><p style="margin-top:10px;color:var(--mute);font-size:.85rem">Tip: click any square on the board to move the piece there.</p>`;
+ const P=pt(cur);
+ document.getElementById("pinfo").innerHTML=`<h3>${GL[cur]} ${P.n} <span class="val">· ${P.v}</span></h3><ul>${P.d.map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin-top:12px"><b style="color:var(--neon)">${t("Pro tip:")}</b> <span style="color:var(--mute)">${P.tip}</span></p><p style="margin-top:10px;color:var(--mute);font-size:.85rem">${t("Tip: click any square on the board to move the piece there.")}</p>`;
  document.querySelectorAll(".pbtn").forEach(b=>b.classList.toggle("on",b.dataset.p===cur));
 }
 let p0r=4,p0c=3;
-document.getElementById("pbtns").innerHTML=Object.keys(PIECES).map(k=>`<button class="pbtn" data-p="${k}"><span class="g">${GL[k]}</span>${PIECES[k].n}</button>`).join("");
-document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{cur=b.dataset.p;drawPiece()});
+function buildPbtns(){
+document.getElementById("pbtns").innerHTML=Object.keys(PIECES).map(k=>`<button class="pbtn" data-p="${k}"><span class="g">${GL[k]}</span>${pt(k).n}</button>`).join("");
+document.querySelectorAll(".pbtn").forEach(b=>b.onclick=()=>{cur=b.dataset.p;drawPiece()});}
+buildPbtns();
 pb.addEventListener("click",e=>{const s=e.target.closest(".sq");if(!s)return;p0r=+s.dataset.r;p0c=+s.dataset.c;drawPiece()});
 drawPiece();
 
@@ -325,25 +543,28 @@ const RANKS=[[0,"♟","Pawn"],[100,"♞","Knight"],[250,"♝","Bishop"],[450,"�
 const KEY="chessquest.v1";
 let done=JSON.parse(localStorage.getItem(KEY)||"{}");
 const lv=document.getElementById("levels");
+const ll=L=>LANG==="es"?{...L,...ES_LEVELS[L.id]}:L;
+const qq=(L,j)=>LANG==="es"?ES_LEVELS[L.id].q[j]:L.quests[j];
 function render(){
  lv.innerHTML=LEVELS.map((L,i)=>{
   const d=L.quests.filter((q,j)=>done[L.id+j]).length;
-  return `<div class="level" style="--c:${L.c}"><div class="lvhead"><span class="lvnum">Level ${i+1}</span><h3>${L.name}</h3><span class="rating">${L.rating}</span></div>
-  <p>${L.desc}</p><div class="bar"><div style="width:${d/L.quests.length*100}%"></div></div>
-  ${L.quests.map((q,j)=>`<label class="quest ${done[L.id+j]?"done":""}"><input type="checkbox" data-k="${L.id+j}" ${done[L.id+j]?"checked":""}><div class="qt">${q[0]}<small>${q[1]} <a href="${q[2]}" ${q[2][0]!=="#"?'target="_blank" rel="noopener"':""}>Go →</a></small></div><span class="xp">+${q[3]} XP</span></label>`).join("")}</div>`}).join("");
+  return `<div class="level" style="--c:${L.c}"><div class="lvhead"><span class="lvnum">${t("Level")} ${i+1}</span><h3>${ll(L).name}</h3><span class="rating">${ll(L).rating}</span></div>
+  <p>${ll(L).desc}</p><div class="bar"><div style="width:${d/L.quests.length*100}%"></div></div>
+  ${L.quests.map((q,j)=>`<label class="quest ${done[L.id+j]?"done":""}"><input type="checkbox" data-k="${L.id+j}" ${done[L.id+j]?"checked":""}><div class="qt">${qq(L,j)[0]}<small>${qq(L,j)[1]} <a href="${q[2]}" ${q[2][0]!=="#"?'target="_blank" rel="noopener"':""}>${t("Go →")}</a></small></div><span class="xp">+${q[3]} XP</span></label>`).join("")}</div>`}).join("");
  let xp=0;LEVELS.forEach(L=>L.quests.forEach((q,j)=>{if(done[L.id+j])xp+=q[3]}));
  let ri=0;RANKS.forEach((r,i)=>{if(xp>=r[0])ri=i});
  const nxt=RANKS[ri+1];
  document.getElementById("rankIcon").textContent=RANKS[ri][1];
- document.getElementById("rankName").textContent=RANKS[ri][2];
+ document.getElementById("rankName").textContent=LANG==="es"?ES_RANKS[ri]:RANKS[ri][2];
  document.getElementById("rankSub").textContent=xp+" XP";
  document.getElementById("navxp").textContent=xp+" XP";
  document.getElementById("xpFill").style.width=(nxt?(xp-RANKS[ri][0])/(nxt[0]-RANKS[ri][0])*100:100)+"%";
- document.getElementById("xpNext").textContent=nxt?`${nxt[0]-xp} XP to ${nxt[2]}`:"Max rank reached. Legend.";
+ document.getElementById("xpNext").textContent=nxt?`${nxt[0]-xp} ${t("XP to")} ${LANG==="es"?ES_RANKS[ri+1]:nxt[2]}`:t("Max rank reached. Legend.");
 }
 lv.addEventListener("change",e=>{if(e.target.dataset.k){done[e.target.dataset.k]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(done));render()}});
-document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all progress?")){done={};localStorage.removeItem(KEY);render()}};
+document.getElementById("resetBtn").onclick=()=>{if(confirm(t("Reset all progress?"))){done={};localStorage.removeItem(KEY);render()}};
 render();
+document.getElementById("langBtn").onclick=()=>{LANG=LANG==="es"?"en":"es";localStorage.setItem("chessquest.lang",LANG);applyStatic();buildPbtns();drawPiece();render()};
 </script>
 </body>
 </html>
